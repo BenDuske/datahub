@@ -66,5 +66,6 @@ Registry metrics for `system_usage` / `datahub_usage` live alongside `api_usage`
 
 ## Docker Compose
 
-Postgres profiles may enable pgAnalytics for soak; product SoT remains opt-in via
-`DATAHUB_USAGE_EVENTS_IMPLEMENTATION` so existing ES analytics continues unless switched.
+Postgres quickstart/debug profiles enable **exclusive** pgAnalytics product SoT by default
+(`DATAHUB_PGANALYTICS_ENABLED=true`, `DATAHUB_USAGE_EVENTS_IMPLEMENTATION=postgres`). Override
+`DATAHUB_USAGE_EVENTS_IMPLEMENTATION=elasticsearch` to keep the search index as SoT.
